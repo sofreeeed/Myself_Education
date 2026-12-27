@@ -10,13 +10,10 @@ public class Reverse_Integer {
         }
         int x2=0;
         while(x!=0){
-            if((x2>Integer.MAX_VALUE /10 && x!=0) || (x2==Integer.MIN_VALUE /10 && x>7)){
-                System.out.println(1+" "+x2);
+            if((x2>Integer.MAX_VALUE /10 ) || (x2==Integer.MAX_VALUE /10 && x>7)){
                 return 0;
             }
-            System.out.println(2+" "+x2+" "+Integer.MIN_VALUE+" "+x);
             if((x2<Integer.MIN_VALUE/10) || (x2==Integer.MIN_VALUE/10 && x<=-8)){
-                System.out.println(2+" "+x2+" "+Integer.MIN_VALUE+" "+x);
                 return 0;
             }
             x2=x2*10+x%10;
