@@ -2,7 +2,7 @@ package LeetCode.medium;
 
 public class String_to_Integer {
     public static void main(String[] args){
-        System.out.println(String_to_Integer("9223372036854775808"));
+        System.out.println(String_to_Integer("2147483648"));
     }
     public static int String_to_Integer(String s){
         s = s.trim();
@@ -11,62 +11,42 @@ public class String_to_Integer {
         }
         String nw = "";
         boolean isOtriz=false;
-        long number = 0;
+        int number = 0;
         if(!"-+1234567890".contains(s.substring(0,1))){
             return 0;
         }
-        for(int i=0;i<s.length();i++){
-            if((s.charAt(i) == '-')){
+        int index=0;
+        while(index!=s.length()){
+            if((s.charAt(index) == '-')){
                 if(nw.isEmpty()) {
-                    System.out.println("1");
+                    System.out.println("1 "+index);
                     isOtriz = true;
                     nw += "/";
+                    index++;
                 }
                 else{
+                    System.out.println(3+" "+index);
                     break;
                 }
             }
-            else if(s.charAt(i) == '+'){
+            else if(s.charAt(index) == '+'){
                 if(nw.isEmpty()) {
                     nw += "/";
+                    index++;
                 }
                 else{
                     break;
                 }
             }
-            else if("1234567890".contains(s.substring(i,i+1))){
+            else if("1234567890".contains(s.substring(index,index+1))){
                 nw+="/";
-                char num = s.charAt(i);
-                if(num=='0'){
-                    number = number*10;
+                char num = s.charAt(index);
+
+                if(number>Integer.MAX_VALUE/10 || (number==Integer.MAX_VALUE/10 && Integer.parseInt(String.valueOf(num))>7)){
+                    return isOtriz ? Integer.MIN_VALUE : Integer.MAX_VALUE;
                 }
-                if(num=='1'){
-                    number = number*10 + 1;
-                }
-                if (num == '2') {
-                    number = number * 10 + 2;
-                }
-                if (num == '3') {
-                    number = number * 10 + 3;
-                }
-                if (num == '4') {
-                    number = number * 10 + 4;
-                }
-                if (num == '5') {
-                    number = number * 10 + 5;
-                }
-                if (num == '6') {
-                    number = number * 10 + 6;
-                }
-                if (num == '7') {
-                    number = number * 10 + 7;
-                }
-                if (num == '8') {
-                    number = number * 10 + 8;
-                }
-                if (num == '9') {
-                    number = number * 10 + 9;
-                }
+                number = number*10 + Integer.parseInt(String.valueOf(num));
+                index++;
             }
             else{
                 break;
@@ -74,17 +54,8 @@ public class String_to_Integer {
         }
         System.out.println(isOtriz+" "+number);
         if(isOtriz){
-            number = -1*number;
+            number =  -1*number;
         }
-        System.out.println(number);
-        if(number>Integer.MAX_VALUE){
-            return Integer.MAX_VALUE;
-        }
-        else if(number<Integer.MIN_VALUE){
-            return Integer.MIN_VALUE;
-        }
-        else{
-            return (int)number;
-        }
+        return number;
     }
 }
