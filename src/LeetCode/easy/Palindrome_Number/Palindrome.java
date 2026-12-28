@@ -1,4 +1,4 @@
-package LeetCode.Palindrome_Number;
+package LeetCode.easy.Palindrome_Number;
 
 public class Palindrome {
 

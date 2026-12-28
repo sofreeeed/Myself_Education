@@ -1,4 +1,4 @@
-package LeetCode.Valid_Parentheses;
+package LeetCode.easy.Valid_Parentheses;
 
 import java.util.Scanner;
 import java.util.Stack;

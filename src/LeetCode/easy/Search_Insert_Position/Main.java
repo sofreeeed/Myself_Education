@@ -1,4 +1,4 @@
-package LeetCode.Search_Insert_Position;
+package LeetCode.easy.Search_Insert_Position;
 
 public class Main {
     public static void main(String[] args){

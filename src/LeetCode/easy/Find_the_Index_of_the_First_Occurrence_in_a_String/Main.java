@@ -1,4 +1,4 @@
-package LeetCode.Find_the_Index_of_the_First_Occurrence_in_a_String;
+package LeetCode.easy.Find_the_Index_of_the_First_Occurrence_in_a_String;
 
 import java.util.Scanner;
 

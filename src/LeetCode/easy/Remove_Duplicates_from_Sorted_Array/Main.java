@@ -1,7 +1,4 @@
-package LeetCode.Remove_Duplicates_from_Sorted_Array;
-
-import java.util.HashSet;
-import java.util.Set;
+package LeetCode.easy.Remove_Duplicates_from_Sorted_Array;
 
 public class Main {
     public static void main(String[] args){

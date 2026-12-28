@@ -1,4 +1,4 @@
-package LeetCode;
+package LeetCode.easy;
 
 public class Plus_One {
     public static void main(String args){

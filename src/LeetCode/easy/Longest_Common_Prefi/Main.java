@@ -1,4 +1,4 @@
-package LeetCode.Longest_Common_Prefi;
+package LeetCode.easy.Longest_Common_Prefi;
 
 import java.util.Scanner;
 
