@@ -8,15 +8,17 @@ public class Container_With_Most_Water {
     public static int maxArea(int[] height){
         int[] diapazon = new int[2];
         int area=0;
-        for(int i=0;i<height.length;i++){
-            for(int j=i+1;j<height.length;j++){
-                int mn = height[i]<height[j] ? height[i] : height[j];
-                int cur_area = mn*(j-i);
-                if(cur_area>area){
-                    area = cur_area;
-                    System.out.println(i+" "+j);
-                }
+        int left=0;
+        int right=height.length-1;
+        while(left!=right){
+            int cur_area=(right-left)*Math.min(height[left], height[right]);
+            if(cur_area>area){
+                area = cur_area;
             }
+            if(Math.min(height[left], height[right])==height[left]){
+                left++;
+            }
+            else right--;
         }
         return area;
     }
