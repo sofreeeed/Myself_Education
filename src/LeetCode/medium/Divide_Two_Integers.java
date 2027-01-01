@@ -2,24 +2,49 @@ package LeetCode.medium;
 
 public class Divide_Two_Integers {
     public static void main(String[] args){
-        System.out.println(divide(7,-3));
+
+        System.out.println(divide(-7,3));
     }
 
     public static int divide(int dividend, int divisor){
+        if(divisor==1){
+            return dividend;
+        }
+        else if(divisor==-1 ){
+            if(dividend==Integer.MIN_VALUE){
+                return Integer.MAX_VALUE;
+            }
+            return -dividend;
+        }
         int count=0;
-        boolean isOtric=false;
-        if((dividend*(-1)>0 && divisor>0)||(dividend*(-1)<0 && divisor<0)){
-            dividend = dividend>0 ? dividend : -1*dividend;
-            divisor = divisor>0 ? divisor : -1*divisor;
-            isOtric=true;
+        if((dividend>0 && divisor>0)) {
+            while (dividend >= divisor) {
+                count++;
+                dividend -= divisor;
+            }
+            return count;
         }
-        while(dividend>divisor){
-            count++;
-            dividend-=divisor;
+        else if((dividend<0 && divisor<0)){
+            while (dividend <= divisor) {
+                count++;
+                dividend -= divisor;
+            }
+            return count;
         }
-        if(isOtric){
-            return -1*count;
+        else if(dividend>0 && divisor<0){
+            while (dividend >= 0) {
+                count--;
+                dividend += divisor;
+                System.out.println(dividend);
+            }
+            return count+1;
         }
-        return count;
+        else{
+            while (dividend <= 0) {
+                count--;
+                dividend += divisor;
+            }
+            return count+1;
+        }
     }
 }
